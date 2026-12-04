@@ -6,7 +6,6 @@ D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\HabitTracker.Api.dep
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\HabitTracker.Api.runtimeconfig.json
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\HabitTracker.Api.dll
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\HabitTracker.Api.pdb
-D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.Data.Sqlite.dll
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
@@ -145,3 +144,7 @@ D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\ru\Microsoft.CodeAna
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\HabitTracker.Api.sourcelink.json
