@@ -1,11 +1,13 @@
 using HabitTracker.Api.Data;
 using Microsoft.EntityFrameworkCore;
+using HabitTracker.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDb>(o => o.UseSqlite("Data Source=habits.db"));
 
-
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<IHabitService, HabitService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

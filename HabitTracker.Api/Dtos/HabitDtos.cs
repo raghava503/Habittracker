@@ -16,3 +16,5 @@ public class CheckInRequest
 }
 
 public record CheckInResponse(int Id, DateOnly Date);
+
+public record StreakResponse(int HabitId, int CurrentStreak);
