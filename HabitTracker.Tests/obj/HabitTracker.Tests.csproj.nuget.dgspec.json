@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "d:\\Projects\\HabitTracker\\HabitTracker.Tests\\HabitTracker.Tests.csproj": {}
+    "D:\\Projects\\HabitTracker\\HabitTracker.Tests\\HabitTracker.Tests.csproj": {}
   },
   "projects": {
-    "d:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj": {
+    "D:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "d:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj",
+        "projectUniqueName": "D:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj",
         "projectName": "HabitTracker.Api",
-        "projectPath": "d:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj",
+        "projectPath": "D:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj",
         "packagesPath": "C:\\Users\\gudiw\\.nuget\\packages\\",
-        "outputPath": "d:\\Projects\\HabitTracker\\HabitTracker.Api\\obj\\",
+        "outputPath": "D:\\Projects\\HabitTracker\\HabitTracker.Api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -517,14 +517,14 @@
         }
       }
     },
-    "d:\\Projects\\HabitTracker\\HabitTracker.Tests\\HabitTracker.Tests.csproj": {
+    "D:\\Projects\\HabitTracker\\HabitTracker.Tests\\HabitTracker.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "d:\\Projects\\HabitTracker\\HabitTracker.Tests\\HabitTracker.Tests.csproj",
+        "projectUniqueName": "D:\\Projects\\HabitTracker\\HabitTracker.Tests\\HabitTracker.Tests.csproj",
         "projectName": "HabitTracker.Tests",
-        "projectPath": "d:\\Projects\\HabitTracker\\HabitTracker.Tests\\HabitTracker.Tests.csproj",
+        "projectPath": "D:\\Projects\\HabitTracker\\HabitTracker.Tests\\HabitTracker.Tests.csproj",
         "packagesPath": "C:\\Users\\gudiw\\.nuget\\packages\\",
-        "outputPath": "d:\\Projects\\HabitTracker\\HabitTracker.Tests\\obj\\",
+        "outputPath": "D:\\Projects\\HabitTracker\\HabitTracker.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -547,8 +547,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "d:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj": {
-                "projectPath": "d:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj"
+              "D:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj": {
+                "projectPath": "D:\\Projects\\HabitTracker\\HabitTracker.Api\\HabitTracker.Api.csproj"
               }
             }
           }

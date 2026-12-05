@@ -453,3 +453,4 @@ d:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\refs\WindowsBase.d
 d:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.Mvc.Testing.dll
 d:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.TestHost.dll
 d:\Projects\HabitTracker\HabitTracker.Tests\obj\Debug\net10.0\MvcTestingAppManifest.json
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\HabitTracker.Api.staticwebassets.runtime.json
