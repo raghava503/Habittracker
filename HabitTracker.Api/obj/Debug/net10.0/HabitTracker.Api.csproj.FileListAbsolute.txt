@@ -148,3 +148,8 @@ D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Swashbuckle.AspNetCo
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\HabitTracker.Api.sourcelink.json
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\HabitTracker.Api.staticwebassets.runtime.json
+D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\b7ydjw84b3-{0}-180dmtdpho-180dmtdpho.gz
+D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\02qdwteba7-{0}-g3h7a9wx5y-g3h7a9wx5y.gz
+D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\qb7lfz1i73-{0}-a2fcr53y0d-a2fcr53y0d.gz
+D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\sk0ywo2z6y-{0}-na4hux55se-na4hux55se.gz
