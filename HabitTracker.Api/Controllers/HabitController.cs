@@ -3,17 +3,21 @@ using HabitTracker.Api.Dtos;
 using HabitTracker.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using HabitTracker.Api.Extensions;
 
 namespace HabitTracker.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")]
 public class HabitsController(AppDb db) : ControllerBase
 {
     [HttpGet]
     public async Task<List<HabitResponse>> GetAll([FromQuery] string? search)
     {
-        var query = db.Habits.AsNoTracking();
+        var userId = User.GetUserId();
+        var query = db.Habits.AsNoTracking().Where(h => h.UserId == userId);
 
         if (!string.IsNullOrWhiteSpace(search))
             query = query.Where(h => h.Name.Contains(search));
@@ -27,8 +31,9 @@ public class HabitsController(AppDb db) : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<HabitResponse>> GetById(int id)
     {
+        var userId = User.GetUserId();
         var habit = await db.Habits.AsNoTracking()
-            .Where(h => h.Id == id)
+            .Where(h => h.Id == id && h.UserId == userId)
             .Select(h => new HabitResponse(h.Id, h.Name, h.CreatedOn, h.CheckIns.Count))
             .FirstOrDefaultAsync();
 
@@ -39,7 +44,8 @@ public class HabitsController(AppDb db) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<HabitResponse>> Create(HabitRequest request)
     {
-        var habit = new Habit { Name = request.Name };
+        var userId = User.GetUserId();
+        var habit = new Habit { Name = request.Name, UserId = userId };
         db.Habits.Add(habit);
         await db.SaveChangesAsync();
 
@@ -50,7 +56,8 @@ public class HabitsController(AppDb db) : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, HabitRequest request)
     {
-        var habit = await db.Habits.FindAsync(id);
+        var userId = User.GetUserId();
+        var habit = await db.Habits.FirstOrDefaultAsync(h => h.Id == id && h.UserId == userId);
         if (habit is null) return NotFound();
 
         habit.Name = request.Name;
@@ -61,7 +68,8 @@ public class HabitsController(AppDb db) : ControllerBase
 [HttpPost("{id:int}/checkins")]
 public async Task<ActionResult<CheckInResponse>> AddCheckIn(int id, CheckInRequest request)
 {
-    if (!await db.Habits.AnyAsync(h => h.Id == id)) return NotFound();
+    var userId = User.GetUserId();
+    if (!await db.Habits.AnyAsync(h => h.Id == id && h.UserId == userId)) return NotFound();
 
     var date = request.Date ?? DateOnly.FromDateTime(DateTime.UtcNow);
 
@@ -92,7 +100,8 @@ public async Task<ActionResult<List<CheckInResponse>>> GetCheckIns(int id)
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
-        var habit = await db.Habits.FindAsync(id);
+        var userId = User.GetUserId();
+        var habit = await db.Habits.FirstOrDefaultAsync(h => h.Id == id && h.UserId == userId);
         if (habit is null) return NotFound();
 
         db.Habits.Remove(habit);

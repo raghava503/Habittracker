@@ -454,3 +454,12 @@ d:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.AspNetCo
 d:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.TestHost.dll
 d:\Projects\HabitTracker\HabitTracker.Tests\obj\Debug\net10.0\MvcTestingAppManifest.json
 D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\HabitTracker.Api.staticwebassets.runtime.json
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+D:\Projects\HabitTracker\HabitTracker.Tests\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll

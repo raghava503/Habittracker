@@ -3,15 +3,16 @@ using HabitTracker.Api.Dtos;
 using HabitTracker.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
+
 namespace HabitTracker.Api.Services;
 
 public class HabitService(AppDb db, TimeProvider time) : IHabitService
 {
-    public async Task<StreakResponse?> GetStreakAsync(int habitId)
+    public async Task<StreakResponse?> GetStreakAsync(int habitId, int userId)
     {
         var habit = await db.Habits.AsNoTracking()
             .Include(h => h.CheckIns)
-            .FirstOrDefaultAsync(h => h.Id == habitId);
+            .FirstOrDefaultAsync(h => h.Id == habitId && h.UserId == userId);
 
         if (habit is null) return null;
 

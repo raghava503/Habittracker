@@ -4,10 +4,12 @@ public class Habit
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
-   public DateTime CreatedOn { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedOn { get; set; } = DateTime.UtcNow;
     public List<CheckIn> CheckIns { get; set; } = new();
-    public int CurrentStreak(DateOnly today)
-{
+    public int UserId {get; set;}
+    public AppUser? User {get; set;}
+ public int CurrentStreak(DateOnly today)
+ {
     var days = CheckIns.Select(c => c.Date).ToHashSet();
     var day = days.Contains(today) ? today : today.AddDays(-1);
 
@@ -18,5 +20,7 @@ public class Habit
         day = day.AddDays(-1);
     }
     return streak;
-}
+ }
+
+
 }

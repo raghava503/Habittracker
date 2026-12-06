@@ -151,5 +151,14 @@ D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\HabitTracker.Api.sou
 D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\HabitTracker.Api.staticwebassets.runtime.json
 D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\b7ydjw84b3-{0}-180dmtdpho-180dmtdpho.gz
 D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\02qdwteba7-{0}-g3h7a9wx5y-g3h7a9wx5y.gz
-D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\qb7lfz1i73-{0}-a2fcr53y0d-a2fcr53y0d.gz
-D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\sk0ywo2z6y-{0}-na4hux55se-na4hux55se.gz
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+D:\Projects\HabitTracker\HabitTracker.Api\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\zetwwvad9g-{0}-o2jqxwm1pd-o2jqxwm1pd.gz
+D:\Projects\HabitTracker\HabitTracker.Api\obj\Debug\net10.0\compressed\sk0ywo2z6y-{0}-s8eakdf4y0-s8eakdf4y0.gz

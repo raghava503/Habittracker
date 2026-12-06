@@ -1,16 +1,33 @@
 import { useEffect, useState } from 'react'
 
-const api = (path, options) =>
-  fetch(`/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...options })
-
 export default function App() {
+  const [token, setToken] = useState(() => localStorage.getItem('token') ?? '')
   const [habits, setHabits] = useState([])
   const [streaks, setStreaks] = useState({})
   const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
+  const api = (path, options = {}) =>
+    fetch(`/api${path}`, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    })
+
+  function logout() {
+    localStorage.removeItem('token')
+    setToken('')
+    setHabits([])
+  }
+
   async function load() {
-    const list = await (await api('/habits')).json()
+    const res = await api('/habits')
+    if (res.status === 401) return logout()
+    const list = await res.json()
     setHabits(list)
     const entries = await Promise.all(
       list.map(async h => {
@@ -21,7 +38,24 @@ export default function App() {
     setStreaks(Object.fromEntries(entries))
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { if (token) load() }, [token])
+
+  async function authenticate(mode) {
+    setError('')
+    const res = await fetch(`/api/auth/${mode}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    })
+    if (!res.ok)
+      return setError(mode === 'login'
+        ? 'Wrong email or password.'
+        : 'Could not register (email taken, or password under 8 characters).')
+    const data = await res.json()
+    localStorage.setItem('token', data.token)
+    setToken(data.token)
+    setPassword('')
+  }
 
   async function addHabit(e) {
     e.preventDefault()
@@ -39,9 +73,26 @@ export default function App() {
     load()
   }
 
+  const page = { maxWidth: 480, margin: '2rem auto', fontFamily: 'sans-serif' }
+
+  if (!token) {
+    return (
+      <main style={page}>
+        <h1>Habit Tracker</h1>
+        <input placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />{' '}
+        <input type="password" placeholder="Password (min 8)" value={password}
+               onChange={e => setPassword(e.target.value)} />{' '}
+        <button onClick={() => authenticate('login')}>Log in</button>{' '}
+        <button onClick={() => authenticate('register')}>Register</button>
+        {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      </main>
+    )
+  }
+
   return (
-    <main style={{ maxWidth: 480, margin: '2rem auto', fontFamily: 'sans-serif' }}>
+    <main style={page}>
       <h1>Habit Tracker</h1>
+      <button onClick={logout}>Log out</button>
       <form onSubmit={addHabit}>
         <input value={name} onChange={e => setName(e.target.value)} placeholder="New habit" />
         <button>Add</button>
