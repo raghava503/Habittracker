@@ -6,6 +6,9 @@ namespace HabitTracker.Tests;
 
 public class HabitsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
+    private static DateOnly TodayInIndia() => DateOnly.FromDateTime(
+    TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("Asia/Kolkata")));
+
     private static async Task<HabitResponse> CreateHabit(HttpClient client, string name)
     {
         var response = await client.PostAsJsonAsync("/api/habits", new { name });
@@ -82,7 +85,7 @@ public class HabitsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     {
         var client = await factory.CreateAuthenticatedClientAsync();
         var habit = await CreateHabit(client, "Meditate");
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = TodayInIndia();
 
         foreach (var daysAgo in new[] { 0, 1, 2 })
         {
@@ -109,4 +112,15 @@ public class HabitsApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.NoContent, delete.StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, get.StatusCode);
     }
+    [Fact]
+public async Task AddCheckIn_ForTomorrow_Returns400()
+{
+    var client = await factory.CreateAuthenticatedClientAsync();
+    var habit = await CreateHabit(client, "Future");
+
+    var response = await client.PostAsJsonAsync($"/api/habits/{habit.Id}/checkins",
+        new { date = TodayInIndia().AddDays(1) });
+
+    Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+}
 }

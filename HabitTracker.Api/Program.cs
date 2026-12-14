@@ -10,7 +10,11 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDb>((sp, o) =>
     o.UseSqlite(sp.GetRequiredService<IConfiguration>().GetConnectionString("Default")));
 
-builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<TimeProvider>(sp =>
+{
+    var zoneId = sp.GetRequiredService<IConfiguration>()["App:TimeZone"] ?? "Asia/Kolkata";
+    return new ZonedTimeProvider(TimeZoneInfo.FindSystemTimeZoneById(zoneId));
+});builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IHabitService, HabitService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

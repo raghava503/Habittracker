@@ -1,6 +1,7 @@
 using HabitTracker.Api.Data;
 using HabitTracker.Api.Dtos;
 using HabitTracker.Api.Models;
+using HabitTracker.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
@@ -11,7 +12,7 @@ namespace HabitTracker.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/[controller]")]
-public class HabitsController(AppDb db) : ControllerBase
+public class HabitsController(AppDb db, TimeProvider time) : ControllerBase
 {
     [HttpGet]
     public async Task<List<HabitResponse>> GetAll([FromQuery] string? search)
@@ -71,8 +72,13 @@ public async Task<ActionResult<CheckInResponse>> AddCheckIn(int id, CheckInReque
     var userId = User.GetUserId();
     if (!await db.Habits.AnyAsync(h => h.Id == id && h.UserId == userId)) return NotFound();
 
-    var date = request.Date ?? DateOnly.FromDateTime(DateTime.UtcNow);
+    var today = time.Today();
+    var date = request.Date ?? today;
 
+    if (date > today || date < today.AddDays(-7))
+    return Problem(title: "Invalid date",
+                   detail: "You can check in for today or any of the last 7 days.",
+                   statusCode: StatusCodes.Status400BadRequest);
     if (await db.CheckIns.AnyAsync(c => c.HabitId == id && c.Date == date))
         return Problem(
             title: "Already checked in",

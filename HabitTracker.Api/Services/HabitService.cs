@@ -16,7 +16,8 @@ public class HabitService(AppDb db, TimeProvider time) : IHabitService
 
         if (habit is null) return null;
 
-        var today = DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
-        return new StreakResponse(habit.Id, habit.CurrentStreak(today));
+        var today = time.Today();
+        
+            return new StreakResponse(habit.Id, habit.CurrentStreak(today));
     }
 }
